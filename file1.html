@@ -1,12 +1,89 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My First Page</title>
+  <title>REGISTRATION FORM OF STUDENT</title>
+  <style >
+    body {
+      font-family: Arial;
+      background-color: rgb(110, 228, 189);
+      align-items:center;
+      display:flex;
+      flex-direction:column;
+    }
+    form {
+      width: 250px;
+      border: 1px solid #100303;
+      padding: 15px;
+      line-height:15px;
+      text-align:center;
+
+    }
+    input {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 5px;
+    }
+    #output {
+      text-align:center;
+    }
+  </style>
 </head>
 <body>
 
-    <h1>Hello World</h1>
-    <p>This is my first HTML page.</p>
+<h3>Register</h3>
+
+<form onsubmit="return register()">
+    <label>Name:</label>
+  <input type="text" id="name" placeholder="Name">
+  <label>Email:</label>
+  <input type="email" id="email" placeholder="Email">
+  <label>Password:</label>
+  <input type="password" id="password" placeholder="Password">
+  <label>Confirm Password:</label>
+  <input type="password" id="confirm" placeholder="confirm Password">
+  <label>Gender:</label>
+  <input type="radio" id="gender">Male
+  <input type="radio" id="gender">Female
+  <select>
+    <label> Course:</label>
+    <option value="select">Select</option>
+    <option value="CSE">CSE</option>
+    <option value="CSE">IT</option>
+    <option value="CSE">EEE</option>
+    <option value="CSE">ECE</option>
+  </select>
+  
+  <button type="submit">Register</button>
+</form>
+
+<div id="output"></div>
+
+<script>
+function register() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+  let confirm= document.getElementById("confirm").value;
+  if (name == "" || email == "" || password == "") {
+    alert("Enter required Details without fail!");
+    return false;
+  }
+  if(confirm!= password){
+    alert("Password and confirm password are Different");
+    return false;
+  }
+  
+  alert("Your data is saved Successfully!");
+  alert("Registration Successfully Completed!")
+  document.getElementById("output").innerHTML =
+    "<b>Stored Details:</b><br>" +
+    "Name: " + name + "<br>" +
+    "Email: " + email + "<br>" +
+    "Password: " + password+"Confirm Password: "<br> +confirm+"Gender: "<br> +Gender;
+
+  return false;
+}
+</script>
 
 </body>
 </html>
